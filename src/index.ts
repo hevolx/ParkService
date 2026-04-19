@@ -21,7 +21,17 @@ type Volunteers = {
 function combineVolunteers(
   volunteers: (RaccoonMeadowsVolunteers | WolfPointVolunteers)[]
 ) {
-
+  return volunteers.map((volunteer) => {
+    let id: number | string = volunteer.id;
+    if (typeof volunteer.id == 'string') {
+      id = parseInt(volunteer.id, 10)
+    }
+    return {
+      id: id,
+      name: volunteer.name,
+      activities: volunteer.activities
+    }
+  });
 }
 
 function calculateHours(volunteers: Volunteers[]) {
@@ -40,6 +50,9 @@ function calculateHours(volunteers: Volunteers[]) {
   });
 }
 
-const combinedVolunteers = combineVolunteers(
-  [].concat(wolfPointVolunteers, raccoonMeadowsVolunteers)
-);
+const combinedVolunteers = combineVolunteers([
+  ...raccoonMeadowsVolunteers,
+  ...wolfPointVolunteers
+]);
+
+console.log(combinedVolunteers);
