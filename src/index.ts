@@ -96,10 +96,20 @@ function calculateHours(volunteers: Volunteers[]) {
   });
 }
 
+/**
+ * comparator function
+ * @param max - max hour number
+ * @param min - min hour number
+ * @return number
+ */
+function byHours(min: { hours: number }, max: { hours: number }) {
+  return max.hours - min.hours
+}
+
 const combinedVolunteers = combineVolunteers([
   ...raccoonMeadowsVolunteers,
   ...wolfPointVolunteers
 ]);
 
 let result = calculateHours(combinedVolunteers)
-console.log(result)
+console.log(result.sort(byHours))
